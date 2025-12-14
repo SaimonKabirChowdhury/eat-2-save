@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import Header from "@/components/layout/Header";
 import FAQSection, { VideoModal } from "@/components/help/FAQSection";
@@ -16,6 +16,7 @@ const HelpCentreScreen: React.FC<HelpCentreScreenProps> = ({ onBack, onOpenDrawe
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [currentVideoId, setCurrentVideoId] = useState("");
   const [aiCallActive, setAiCallActive] = useState(false);
+  const aiComponentRef = useRef<HTMLDivElement>(null);
 
   const handleOpenVideo = (videoId: string) => {
     setCurrentVideoId(videoId);
@@ -25,6 +26,15 @@ const HelpCentreScreen: React.FC<HelpCentreScreenProps> = ({ onBack, onOpenDrawe
   const handleStartAICall = () => {
     setAiCallActive(true);
   };
+
+  useEffect(() => {
+    if (aiCallActive && aiComponentRef.current) {
+      // Scroll to AI component when it becomes active
+      setTimeout(() => {
+        aiComponentRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
+  }, [aiCallActive]);
 
   const handleEndAICall = () => {
     setAiCallActive(false);
@@ -51,37 +61,40 @@ const HelpCentreScreen: React.FC<HelpCentreScreenProps> = ({ onBack, onOpenDrawe
           )}
 
           {/* AI Voice Support */}
-          <AIVoiceSupport
-            isActive={aiCallActive}
-            onEndCall={handleEndAICall}
-            onTalkToHuman={handleEndAICall}
-          />
+          <div ref={aiComponentRef}>
+            <AIVoiceSupport
+              isActive={aiCallActive}
+              onEndCall={handleEndAICall}
+              onTalkToHuman={handleEndAICall}
+            />
+          </div>
 
           {/* Contact Support - Only show when AI call is not active */}
           {!aiCallActive && <ContactSupport onTalkToAI={handleStartAICall} />}
 
-          {/* Action Buttons */}
-          <div className="space-y-3 pt-2">
-            <Button
-              onClick={handleStartAICall}
-              variant="mint"
-              size="lg"
-              className="w-full"
-              disabled={aiCallActive}
-            >
-              <Mic className="w-5 h-5 mr-2" />
-              Talk to AI Support (Live in 2 mins)
-            </Button>
+          {/* Action Buttons - Only show when AI call is not active */}
+          {!aiCallActive && (
+            <div className="space-y-3 pt-2">
+              <Button
+                onClick={handleStartAICall}
+                variant="mint"
+                size="lg"
+                className="w-full"
+              >
+                <Mic className="w-5 h-5 mr-2" />
+                Talk to AI Support (Live in 2 mins)
+              </Button>
 
-            <Button
-              variant="soft"
-              size="lg"
-              className="w-full"
-            >
-              <FileText className="w-5 h-5 mr-2" />
-              Terms & conditions
-            </Button>
-          </div>
+              <Button
+                variant="soft"
+                size="lg"
+                className="w-full"
+              >
+                <FileText className="w-5 h-5 mr-2" />
+                Terms & conditions
+              </Button>
+            </div>
+          )}
         </motion.div>
       </main>
 
