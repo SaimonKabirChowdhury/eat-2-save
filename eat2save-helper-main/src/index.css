@@ -1,0 +1,207 @@
+@import "@fontsource/poppins/300.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Eat2Save Design System - Warm NGO Theme */
+    --background: 30 50% 97%; /* Soft cream */
+    --foreground: 220 15% 20%; /* Dark charcoal */
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 20%;
+
+    /* Mint Green Primary */
+    --primary: 158 58% 52%; /* #3ECBA0 */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 158 58% 95%;
+    --primary-dark: 158 58% 40%;
+
+    /* Cream Secondary */
+    --secondary: 30 50% 95%;
+    --secondary-foreground: 220 15% 25%;
+
+    --muted: 30 20% 92%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 158 45% 90%;
+    --accent-foreground: 158 58% 35%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 90%;
+    --ring: 158 58% 52%;
+
+    --radius: 1rem;
+
+    /* Custom tokens */
+    --cream: 30 50% 97%;
+    --cream-dark: 30 40% 94%;
+    --mint: 158 58% 52%;
+    --mint-light: 158 58% 95%;
+    --mint-dark: 158 58% 40%;
+    --peach: 15 70% 95%;
+    --coral: 15 60% 55%;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(220 15% 20% / 0.08);
+    --shadow-card: 0 2px 12px -2px hsl(220 15% 20% / 0.06);
+    --shadow-button: 0 4px 14px -2px hsl(158 58% 52% / 0.35);
+
+    /* Sidebar tokens */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 15% 20%;
+    --sidebar-primary: 158 58% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 158 45% 95%;
+    --sidebar-accent-foreground: 158 58% 35%;
+    --sidebar-border: 30 20% 92%;
+    --sidebar-ring: 158 58% 52%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 30 20% 95%;
+    --card: 220 20% 14%;
+    --card-foreground: 30 20% 95%;
+    --popover: 220 20% 12%;
+    --popover-foreground: 30 20% 95%;
+    --primary: 158 58% 50%;
+    --primary-foreground: 220 20% 10%;
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 30 20% 90%;
+    --muted: 220 15% 20%;
+    --muted-foreground: 30 15% 60%;
+    --accent: 158 40% 20%;
+    --accent-foreground: 158 50% 80%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 158 58% 50%;
+    --sidebar-background: 220 20% 12%;
+    --sidebar-foreground: 30 20% 95%;
+    --sidebar-primary: 158 58% 50%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 158 30% 18%;
+    --sidebar-accent-foreground: 158 50% 80%;
+    --sidebar-border: 220 15% 22%;
+    --sidebar-ring: 158 58% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-button {
+    box-shadow: var(--shadow-button);
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-dark)) 100%);
+  }
+
+  .gradient-soft {
+    background: linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--cream-dark)) 100%);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--mint-dark)) 100%);
+  }
+}
+
+/* Mobile app container */
+.mobile-container {
+  @apply max-w-md mx-auto min-h-screen relative overflow-hidden;
+  background: linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--cream-dark)) 100%);
+}
+
+/* Bottom nav safe area */
+.safe-bottom {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
+
+/* Animation keyframes */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
